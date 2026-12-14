@@ -22,6 +22,7 @@ async-paradigm/
 ├── assets/                 # Key benchmark plots exported from benchmarks.ipynb
 ├── train.py                # Pure-NumPy training script -> weights/swiss_roll_mlp.npz
 ├── run_mpi.py              # CLI entrypoint for mpiexec (seq / sync / async + delay injection)
+├── test.py                 # Standalone correctness checks (tol=0 exactness for arbitrary P)
 ├── benchmarks.ipynb        # Verification (tol=0), Swiss Roll plots, scaling, throughput, Gantt, RSS
 └── requirements.txt
 ```
@@ -60,9 +61,13 @@ mpiexec -n 5 python run_mpi.py --mode async --batch-size 2048 --W 8 --tol 0.1 \
     --delay-mode straggler --delay-ms 25
 ```
 
-### 3. Reproduce benchmarks & plots
+### 3. Verify correctness & reproduce benchmarks
 
-Open and run [benchmarks.ipynb](benchmarks.ipynb).
+```bash
+python test.py
+```
+
+Or open and run [benchmarks.ipynb](benchmarks.ipynb) for all plots and ablations.
 
 ## Summary of Results (Apple Silicon 10-Core CPU, `T = 100`)
 

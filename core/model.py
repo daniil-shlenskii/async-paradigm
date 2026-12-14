@@ -59,11 +59,11 @@ class DiffusionMLP:
     def forward(self, x: np.ndarray, t: int | np.ndarray) -> np.ndarray:
         """Evaluate eps_pred(x, t). x: (B, D), t: scalar int or (B,)."""
         if np.ndim(t) == 0:
-            t_arr = np.full(x.shape[0], int(t), dtype=np.float32)
+            t_emb_1 = _sinusoidal_embedding(np.array([int(t)], dtype=np.float32), self.time_dim)
+            t_emb = np.broadcast_to(t_emb_1, (x.shape[0], self.time_dim))
         else:
-            t_arr = np.asarray(t, dtype=np.float32)
+            t_emb = _sinusoidal_embedding(np.asarray(t, dtype=np.float32), self.time_dim)
 
-        t_emb = _sinusoidal_embedding(t_arr, self.time_dim)
         h = np.concatenate([x, t_emb], axis=-1)
 
         for W, b in zip(self.weights[:-1], self.biases[:-1]):
